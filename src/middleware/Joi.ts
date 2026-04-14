@@ -8,6 +8,7 @@ import { IChat } from '../models/Chat';
 import { IMensaje } from '../models/Mensaje';
 import Logging from '../library/Logging';
 import { IAutor } from '../models/Autor';
+import { ILista } from '../models/Lista';
 import { isBindingName } from 'typescript';
 
 export const ValidateJoi = (schema: ObjectSchema) => {
@@ -114,6 +115,18 @@ export const Schemas = {
                 .regex(/^[0-9a-fA-F]{24}$/)
                 .required(),
             content: Joi.string().required()
+        })
+    },
+    lista: {
+        create: Joi.object<ILista>({
+            titulo: Joi.string().required(),
+            elementos: Joi.array().items(Joi.string().regex(/^[0-9a-fA-F]{24}$/)).optional(),
+            etiquetas: Joi.array().items(Joi.string()).optional()
+        }),
+        update: Joi.object<ILista>({
+            titulo: Joi.string().optional(),
+            elementos: Joi.array().items(Joi.string().regex(/^[0-9a-fA-F]{24}$/)).optional(),
+            etiquetas: Joi.array().items(Joi.string()).optional()
         })
     }
 };
